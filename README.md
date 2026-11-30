@@ -35,8 +35,8 @@ Hugging Face. Comes with a web UI (Gradio) and a command-line tool.
 Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine with Compose).
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/geovannilei/blip-image-captioning.git
+cd blip-image-captioning
 docker compose up --build
 ```
 
