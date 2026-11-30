@@ -30,27 +30,40 @@ Hugging Face. Comes with a web UI (Gradio) and a command-line tool.
 |---|---|---|
 | _run `python cli.py --markdown`_ | | |
 
-## Quick start
+## Quick start (Docker)
+
+Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/) (or Docker Engine with Compose).
 
 ```bash
 git clone https://github.com/<your-username>/<repo-name>.git
 cd <repo-name>
+docker compose up --build
+```
+
+Open http://localhost:7860. In the **Image** tab, upload an image and optionally
+type a question. In the **Webpage** tab, enter a URL to caption every image on
+that page.
+
+The BLIP models (~1 GB each) download on first start and are kept in a Docker
+volume, so later starts are fast. Images you put in `examples/` show up in the
+demo without rebuilding. Stop with `Ctrl+C`, or run in the background with
+`docker compose up -d` and stop with `docker compose down`.
+
+The command-line tool runs in the same container:
+
+```bash
+docker compose run --rm blip python cli.py                        # images in examples/
+docker compose run --rm blip python cli.py https://example.com -n 5
+```
+
+## Running without Docker
+
+```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
+python app.py    # opens http://127.0.0.1:7860 in your browser
 ```
-
-The models (~1 GB each) download from Hugging Face automatically on first run.
-
-### Web demo
-
-```bash
-python app.py
-```
-
-Your browser opens http://127.0.0.1:7860 automatically. In the **Image** tab, upload
-an image and optionally type a question. In the **Webpage** tab, enter a URL to
-caption every image on that page.
 
 ### Command line
 
@@ -104,6 +117,8 @@ encoded alongside the image so the generated text is conditioned on both.
 ├── cli.py            # command-line interface
 ├── webpage.py        # finds and downloads a webpage's images (BeautifulSoup)
 ├── examples/         # sample images shown in the web demo
+├── Dockerfile        # CPU-only image that runs the web demo
+├── compose.yaml      # port 7860, model cache volume, examples mount
 └── requirements.txt
 ```
 

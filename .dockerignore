@@ -1,0 +1,14 @@
+.git
+.gitignore
+.venv
+venv
+__pycache__
+*.py[cod]
+.gradio
+flagged
+Dockerfile
+compose.yaml
+.dockerignore
+LICENSE
+README.md
+examples/Screenshot*.png

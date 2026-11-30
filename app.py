@@ -5,9 +5,10 @@ Two tabs:
   * Webpage - enter a URL; every image on the page is found with BeautifulSoup
               and captioned, next to the page's own alt text
 
-Run locally with `python app.py`.
+Run with `docker compose up`, or locally with `python app.py`.
 """
 
+import os
 from pathlib import Path
 
 import gradio as gr
@@ -111,4 +112,8 @@ with gr.Blocks(title="BLIP Image Captioning & VQA") as demo:
 
 
 if __name__ == "__main__":
-    demo.launch(inbrowser=True)
+    in_docker = bool(os.environ.get("IN_DOCKER"))
+    if in_docker:
+        print("Open http://localhost:7860 in your browser.")
+    # A container has no browser to open; locally, open the demo automatically.
+    demo.launch(inbrowser=not in_docker)

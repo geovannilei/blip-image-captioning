@@ -1,0 +1,14 @@
+services:
+  blip:
+    build: .
+    image: blip-image-captioning
+    ports:
+      - "7860:7860"
+    volumes:
+      # Model cache: the ~2 GB of BLIP weights download once, not on every start
+      - hf-cache:/cache/huggingface
+      # Your own example images, picked up without rebuilding
+      - ./examples:/app/examples:ro
+
+volumes:
+  hf-cache:
