@@ -17,3 +17,7 @@ Thumbs.db
 
 # Personal screenshots (copyrighted content - don't publish)
 Screenshot*.png
+
+# Original phone photos (full size, contain GPS metadata) - commit cleaned copies instead
+examples/IMG_*
+examples/d5cb1a2a-*.jpg

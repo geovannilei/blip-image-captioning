@@ -4,9 +4,7 @@ Generate captions for images and ask questions about them in plain English, usin
 Salesforce's [BLIP](https://arxiv.org/abs/2201.12086) vision-language models from
 Hugging Face. Comes with a web UI (Gradio) and a command-line tool.
 
-<!-- Add a screenshot or GIF of the web demo here:
-![Demo](docs/demo.png)
--->
+![Web demo: a photo of a yellow car is captioned, and the question "What color is the car?" is answered "yellow"](docs/demo.png)
 
 <!-- If you deploy to Hugging Face Spaces, link it here:
 **[▶ Try the live demo](https://huggingface.co/spaces/<your-username>/blip-captioning)**
@@ -25,10 +23,15 @@ Hugging Face. Comes with a web UI (Gradio) and a command-line tool.
 
 ## Example results
 
-<!-- Generate this table with: python cli.py --markdown -->
-| Image | Caption | What is in the picture? |
-|---|---|---|
-| _run `python cli.py --markdown`_ | | |
+<!-- Generated with: python cli.py examples/<image> --prompt "a photography of" -q "<question>" -->
+| Image | Caption | Question | Answer |
+|---|---|---|---|
+| <img src="examples/broadway.jpg" width="200"> | a photography of a man standing in front of a neon sign that says ' dear way ' | What does the sign say? | broadway |
+| <img src="examples/yellow-car.jpg" width="200"> | a photography of a lamb and a lamb car parked in front of a flower shop | What color is the car? | yellow |
+
+BLIP describes scenes well but has clear limits: it isn't an OCR model, so the
+caption misreads the sign's lettering (asking about the sign directly gets it
+right), and brand names get mangled ("Lamborghini" becomes "lamb").
 
 ## Quick start (Docker)
 
